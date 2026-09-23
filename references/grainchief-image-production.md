@@ -162,17 +162,17 @@ Default output tree:
 ```text
 <series-root>/
 |-- source/
-|-- phone-wallpaper-clean-2160x4800/
-|-- phone-wallpaper-watermarked-2160x4800/
-|-- desktop-wallpaper-clean-3840x2160/
-|-- desktop-wallpaper-watermarked-3840x2160/
+|-- wallpaper-clean/
+|-- wallpaper-watermarked/
 `-- preview/
     `-- grainchief-watermarked-set-preview.jpg
 ```
 
-Use lossless PNG for source, clean archive, and public wallpaper exports. Use a high-quality JPEG only for the contact sheet when file size matters.
+Classify all final assets by watermark status. Put clean phone, desktop, and 3:4 Xiaohongshu cover masters in `wallpaper-clean/`; put their watermarked public versions in `wallpaper-watermarked/`. Do not create a separate `cover/` directory. Name the cover `xhs-cover-2160x2880.png`; keep asset role and pixel dimensions in every filename. The cover remains a separate publishing asset, not a downloadable wallpaper.
 
-Resize to the exact delivery canvas with Lanczos only after visual quality is accepted. If the generated source is smaller than the final canvas and no super-resolution pass was performed, describe the export as interpolated or resized. Never call it native 4K.
+Use lossless PNG for source, clean archive, and public exports. Use a high-quality JPEG only for the contact sheet when file size matters.
+
+Resize to the exact delivery canvas with Lanczos only after visual quality is accepted. If the generated source is smaller than the final canvas and no super-resolution pass was performed, describe the export as interpolated or resized. Never call it native 4K. Classify output folders by watermark status only; keep phone, desktop, and pixel dimensions in filenames.
 
 ## Exact watermark workflow
 
@@ -180,6 +180,7 @@ The approved position templates are skill assets:
 
 - `assets/watermark/grainchief-watermark-position-template-vertical-2160x4800.png`
 - `assets/watermark/grainchief-watermark-position-template-horizontal-3840x2160-v2.png`
+- A dedicated transparent 3:4 cover template must be created and validated before producing watermarked covers. Never stretch a phone or desktop template to 3:4.
 
 Rules:
 
@@ -189,7 +190,7 @@ Rules:
 4. Do not separately recalculate text size, offset, shadow, opacity, or placement.
 5. For another resolution with the same aspect ratio, resize the entire template to the target canvas before compositing.
 6. Reject an output if its aspect ratio does not match the selected template.
-7. Verify that the clean-versus-public difference bounding box exactly equals the template alpha bounding box.
+7. Verify that the clean-versus-public difference bounding box exactly equals the selected template alpha bounding box.
 
 Use [scripts/grainchief_watermark.py](../scripts/grainchief_watermark.py) for one or more existing exports.
 

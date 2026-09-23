@@ -18,7 +18,7 @@ For GrainChief image generation, preview approval, set completion, watermarking,
 - Separate the Xiaohongshu cover from the downloadable wallpaper product. Never require one file to serve both purposes.
 - Default phone archive masters to at least 2160x4800 (9:20) and desktop archive masters to 3840x2160 (16:9). Keep a separate 1080x2400 distribution copy only when a platform or workflow needs it. Use a device-specific native resolution when the user supplies it; do not promise universal edge-to-edge fit across every phone.
 - Keep an internal clean archive without title, watermark, border, or decorative frame. For GrainChief public wallpaper exports, add only the approved exact-position watermark through deterministic post-processing; never ask the image model to draw it.
-- Create the Xiaohongshu cover as a separate 3:4 master, preferably 2160x2880, optimized for the search/profile feed. Export 1080x1440 only when needed.
+- Create the Xiaohongshu cover as a separate 3:4 master, preferably 2160x2880, optimized for the search/profile feed. Store clean and watermarked versions in the corresponding watermark-status folders using a dedicated 3:4 watermark template. Export 1080x1440 only when needed.
 - Package Douyin separately. Preserve the 9:20 clean master, then export an exact 1:2 upload copy at 2160x4320 when the current uploader accepts it, otherwise 1080x2160. Never crop the only master to satisfy Douyin.
 - Keep the wallpaper's essential subject in the middle safe zone. Leave quiet space at the top for lock-screen time, camera cutouts, or a dynamic island, and keep essential detail away from the bottom system-control area.
 - Before upload, inspect three states: Xiaohongshu 3:4 thumbnail, lock-screen crop, and home-screen crop. Reject any set where a face, person, vehicle, horizon, or narrative anchor is awkwardly cut.
@@ -177,7 +177,7 @@ Do not change or delete a new post repeatedly during its first distribution wind
 For a content-production request, provide:
 
 - the experiment hypothesis
-- the dedicated cover and ordered clean wallpaper files with actual dimensions
+- the dedicated 3:4 cover in clean and watermarked folders, plus ordered clean wallpaper files with actual dimensions
 - confirmation that thumbnail, lock-screen, and home-screen crops were checked
 - title, body, and topics
 - AI disclosure status
