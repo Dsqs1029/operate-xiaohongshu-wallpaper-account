@@ -1,6 +1,6 @@
 ---
 name: operate-xiaohongshu-wallpaper-account
-description: Operate and improve Xiaohongshu and Douyin wallpaper content through competitor research, humanistic visual direction, high-resolution modern-phone wallpaper production, search-aware copywriting, creator-center draft preparation, cross-platform packaging, and post-performance diagnosis. Use when Codex is asked to plan, generate, upscale, prepare, cross-post, or analyze wallpaper content, especially for the user's GrainChief account and its humanistic blue-hour photography direction.
+description: Operate and improve Xiaohongshu and Douyin wallpaper content through competitor research, humanistic visual direction, high-resolution modern-phone wallpaper production, search-aware copywriting, creator-center draft preparation, cross-platform packaging, and post-performance diagnosis. Use when Codex is asked to plan, generate, upscale, prepare, cross-post, or analyze wallpaper content, especially for the user's GrainChief account, its contemporary Eastern painted wallpapers, and separately requested humanistic photography.
 ---
 
 # Operate a Xiaohongshu Wallpaper Account
@@ -9,19 +9,21 @@ Build a recognizable wallpaper account rather than publishing unrelated attracti
 
 Read [references/account-playbook.md](references/account-playbook.md) before choosing a visual direction, diagnosing performance, or preparing a post.
 
+For GrainChief preview creation, revision, completion, watermarking and copy, read [grainchief-image-production.md](references/grainchief-image-production.md). For licensing announcements or fee cards, read [licensing-communication.md](references/licensing-communication.md).
+
 ## Non-negotiable requirements
 
 - Target people actively looking for phone and lock-screen wallpapers.
 - Make every clean wallpaper directly usable; do not confuse a decorative cover with the product.
 - Separate the Xiaohongshu cover from the downloadable wallpaper product. Never require one file to serve both purposes.
 - Default clean wallpaper masters to at least 2160x4800 (9:20) for modern tall phones. Keep a separate 1080x2400 distribution copy only when a platform or workflow needs it. Use a device-specific native resolution when the user supplies it; do not promise universal edge-to-edge fit across every phone.
-- Create the Xiaohongshu cover as a separate 3:4 master, preferably 2160x2880, optimized for the search/profile feed. Export 1080x1440 only when needed. The cover may contain a concise hook, but clean wallpaper files must contain no title, watermark, border, or decorative frame.
+- Create the GrainChief wallpaper cover independently at 2160x2880 (3:4), without generated text, logo or watermark. Public wallpaper and cover exports use the approved matching full-canvas RGBA watermark template after generation. Text-led licensing announcements have their own editorial cover. Export 1080x1440 only when needed.
 - Package Douyin separately. Preserve the 9:20 clean master, then export an exact 1:2 upload copy at 2160x4320 when the current uploader accepts it, otherwise 1080x2160. Never crop the only master to satisfy Douyin.
 - Keep the wallpaper's essential subject in the middle safe zone. Leave quiet space at the top for lock-screen time, camera cutouts, or a dynamic island, and keep essential detail away from the bottom system-control area.
 - Before upload, inspect three states: Xiaohongshu 3:4 thumbnail, lock-screen crop, and home-screen crop. Reject any set where a face, person, vehicle, horizon, or narrative anchor is awkwardly cut.
-- Prefer humanistic photography: specific place, time, weather, human traces, and emotional tension. Avoid generic AI luxury, plastic surfaces, excessive HDR, meaningless abstraction, and repeated metallic-liquid motifs.
-- Use blue-gray as the visual base with one restrained warm yellow or amber anchor when appropriate.
-- Preserve natural imperfection: film grain, slight motion blur, weather, shadow, worn materials, and believable optics.
+- Default GrainChief to contemporary Eastern stylized painting. Use one legible main shape, a purposeful edge or line, and selective fine detail. For explicitly requested photography, use specific time, weather and human traces. Avoid oily AI rendering, plastic gloss, excessive HDR and decorative clutter.
+- Choose a main color, structural color and limited accent from the subject. Approved examples include cobalt terraces with ochre berms, rust-red rock with indigo water, ivory camellia on chestnut red, and vermilion paper on warm ivory.
+- Convey material through silhouettes, local edge detail and credible light. Broad quiet areas stay clean. Avoid large dry-brush swaths and all-over grain in painted wallpapers. Film grain and optical blur belong only to a requested photographic treatment.
 - Do not copy another creator's exact images, title formula, watermark, signature, or composition. Transfer principles only.
 - Disclose AI-assisted visual creation in the body and use the platform content declaration when available.
 - Never claim a camera, lens, location, or documentary event that did not exist.
@@ -59,7 +61,9 @@ Keep the remaining system stable so the next diagnosis is meaningful.
 
 ### 3. Write the creative brief
 
-Default to one dedicated cover plus four to six coherent clean wallpapers:
+For GrainChief, a theme or numbered topic selection starts one portrait preview. `补全` means three phone wallpapers, two independent desktop compositions and one independent 3:4 cover, with six clean and six watermarked PNGs. Phone 01 must retain the approved preview. `文案` returns only ready-to-paste copy. Read the production reference for exact export and verification requirements.
+
+For a separately requested photographic series, one dedicated cover plus four to six wallpapers can follow this sequence:
 
 1. A separate 3:4 cover with immediate thumbnail recognition, emotional tension, and a clear wallpaper promise.
 2. A first clean wallpaper that immediately fulfils the cover promise.
@@ -68,7 +72,7 @@ Default to one dedicated cover plus four to six coherent clean wallpapers:
 5. A wider establishing scene or quieter variation.
 6. A memorable closing wallpaper when the set needs six images.
 
-Use a person, vehicle, lit window, ferry, station, road, bridge, or distant building as a small narrative subject. A human figure should usually occupy only 5-15% of the frame.
+For narrative environmental scenes, use a person, vehicle, lit window, ferry, station, road, bridge, or distant building as a small narrative subject. A human figure should usually occupy only 5-15% of the frame.
 
 One image may test the reference creator's rotated full-screen presentation, but keep the other images upright and directly usable as wallpapers.
 
@@ -92,7 +96,7 @@ Use this resolution pipeline:
 
 1. Generate or edit from the largest available source.
 2. Prefer a true high-resolution render or an AI super-resolution pass before mechanical resizing.
-3. Preserve texture, film grain, fine architecture, faces, wires, signage, and shadow detail at 100% zoom.
+3. Preserve the approved local texture, fine contours, anatomy, architecture and shadow detail at 100% zoom. Keep quiet painted fields free of added texture.
 4. Reject waxy smoothing, ringing, doubled edges, invented text, or sharpened halos.
 5. Use Lanczos or equivalent only for final exact sizing after detail quality is acceptable.
 6. If the source is smaller than the delivery size and only ordinary interpolation is available, disclose that the file is resized rather than claiming higher detail.
@@ -119,14 +123,16 @@ Separate search relevance from click persuasion:
 Use three keyword layers:
 
 1. Category anchor: `壁纸`, `手机壁纸`, `锁屏壁纸`.
-2. Style: `人文摄影`, `电影感壁纸`, `蓝调壁纸`, `氛围感`.
+2. Style: `东方壁纸`, `山水壁纸`, `极简壁纸`, or the actual requested visual direction.
 3. Scene: `雨夜车站`, `海边公路`, `雪山缆车`, `旅行壁纸`, or the actual scene.
 
 Do not assume `#壁纸` reaches everyone. Broad terms create a larger, more competitive, mixed-intent pool. Long-tail terms usually reduce volume but can improve relevance.
 
 For a search-led wallpaper account, place the strongest category phrase early enough to survive title truncation. Combine it with an emotional hook, for example:
 
-`9:20满屏壁纸｜天亮以前，城市只剩下蓝色`
+`东方壁纸｜半壁赭红，云白一线`
+
+For GrainChief, keep the prefix `东方壁纸`. Use concrete visible details and restrained emotion. Do not revive historical `玄学` titles unless requested.
 
 Use three to six relevant topics. Avoid hashtag stuffing and irrelevant camera-model terms.
 
@@ -134,7 +140,7 @@ Use three to six relevant topics. Avoid hashtag stuffing and irrelevant camera-m
 
 Use the browser-control skill when working in the signed-in creator center.
 
-1. For Xiaohongshu, upload the dedicated 3:4 cover first, followed by the clean 9:20 wallpapers in narrative order.
+1. For GrainChief Xiaohongshu drafts, upload the independent watermarked 3:4 cover first, followed by the approved public 9:20 copies. Keep clean masters internal. Other accounts follow their own distribution policy.
 2. For Douyin, use a separate 1:2 copy and normally test three or four images rather than forcing all six into one post.
 3. Fill the title, body, and topics.
 4. Add a natural question that invites a useful comment, such as asking which image the user would set as the lock screen.
@@ -164,7 +170,7 @@ Do not change or delete a new post repeatedly during its first distribution wind
 
 ## Deliverables
 
-For a content-production request, provide:
+Match the deliverable to the requested stage. A topic request needs options, a preview needs one image, `补全` needs the verified archive, and `文案` needs copy only. For a full production-and-draft request, provide:
 
 - the experiment hypothesis
 - the dedicated cover and ordered clean wallpaper files with actual dimensions
@@ -173,3 +179,4 @@ For a content-production request, provide:
 - AI disclosure status
 - the prepared creator-center draft stopped before publication
 - the metric thresholds to review after 24 hours
+

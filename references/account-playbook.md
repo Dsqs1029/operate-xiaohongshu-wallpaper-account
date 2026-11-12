@@ -12,11 +12,17 @@
 - Utility-led educational content pattern
 - Next-series specification
 
+## Current GrainChief direction
+
+Updated 2026-11-12 from the account owner's production feedback. The current default is contemporary Eastern painted wallpaper with one strong shape, quiet space and localized fine detail. Use the [production reference](grainchief-image-production.md) for preview, six-asset completion and exact watermark rules. The [licensing reference](licensing-communication.md) covers owner-approved consultation messaging.
+
+The July photography baselines, experiments and next-series proposal below remain dated context. New topic and style requests follow current user feedback. No new platform performance measurements were supplied with this update.
+
 ## User requirements
 
 - The audience is people searching for wallpapers, not a general art audience.
 - Images must feel premium, clear, emotionally specific, and usable as phone wallpapers.
-- Move toward humanistic photography rather than generic objects or metallic-liquid abstraction.
+- Use contemporary Eastern painted imagery as the current GrainChief default. Humanistic photography remains a separate requested direction.
 - Learn from strong creators without copying their exact work.
 - Separate the platform cover from the wallpaper product.
 - Default modern-phone wallpaper masters to at least 2160x4800 (9:20), or use the user's device-native resolution when supplied.
@@ -216,7 +222,7 @@ Prefer questions grounded in wallpaper-user intent:
 - Do not copy the reference video's exact cover, wording, duration, or engagement prompt.
 - Do not use claims such as `platform update`, `algorithm change`, or `universal method` without direct evidence.
 - Do not manufacture comment bait such as promising a full version that does not exist.
-- Keep utility content visually consistent with the account's blue-hour humanistic identity.
+- Keep utility content visually consistent with the account's current chosen direction.
 - Pair advice with a real wallpaper, crop comparison, or downloadable result so the post still fulfils the product promise.
 
 ### First account-specific experiment
@@ -240,7 +246,7 @@ Suggested 45-75 second structure:
 
 Evaluate this as a single-variable experiment. Keep the visual style and wallpaper quality stable, and test whether adding concrete utility improves saves, shares, and qualified comments. Do not compare its performance directly with a pure wallpaper carousel without noting the different content format and audience intent.
 
-## Next-series specification
+## Historical July next-series specification
 
 Working concept for the next experiment: a new humanistic wallpaper series with an explicit full-screen product promise in the title and cover.
 
@@ -260,3 +266,4 @@ Suggested search-led title pattern:
 Suggested topics:
 
 `#手机壁纸 #锁屏壁纸 #高清壁纸 #满屏壁纸 #人文摄影`
+

@@ -1,6 +1,6 @@
 # 双平台壁纸账号运营 Skill
 
-面向小红书与抖音壁纸账号的 Codex 技能：从竞品研究、人文摄影视觉方向、高清壁纸制作，到搜索文案、发布前准备和数据复盘，形成一套可以持续迭代的内容工作流。
+面向小红书与抖音壁纸账号的 Codex 技能：从竞品研究、东方风格化视觉方向、高清壁纸制作，到搜索文案、发布前准备和数据复盘，形成一套可以持续迭代的内容工作流。
 
 [![Codex Skill](https://img.shields.io/badge/Codex-Skill-111827)](./SKILL.md)
 [![Platforms](https://img.shields.io/badge/Platforms-小红书%20%7C%20抖音-ff2442)](./references/account-playbook.md)
@@ -22,12 +22,22 @@ flowchart LR
 这个 Skill 将创作和数据放在同一个闭环里：
 
 - 研究参考账号，但只迁移原则，不复制图片、签名或构图。
-- 建立人文摄影、蓝调时刻、城市叙事等连续视觉系列。
+- 默认制作现代东方绘画壁纸，按需求另做人文摄影系列。
+- 一张预览确认后补全三张手机、两张独立横版和一张独立封面，共十二份干净与水印 PNG。
+- 用大形、留白和局部边缘细节建立画面，避免大面积干刷与满屏颗粒。
 - 生成适配现代手机的高清壁纸母版和平台副本。
 - 分离“吸引点击的封面”与“可以直接使用的无字壁纸”。
 - 为小红书搜索和抖音首屏分别设计标题、话题与图片顺序。
 - 读取创作者中心数据，判断是曝光不足、点击不足，还是收藏价值不足。
 - 完成上传和文案填写后停在最终发布按钮前，由用户确认发布。
+
+## 当前工作流程
+
+选题 → 一张竖屏预览 → 确认后“补全” → 三张手机 + 两张横版 + 一张独立封面 → 水印及尺寸核验 → 按请求给文案。
+
+每期保存六张干净母版及六张标准水印版。分目录为 `source/`、`wallpaper-clean/`、`wallpaper-watermarked/`、`preview/`。手机 2160×4800，横版 3840×2160，封面 2160×2880。目标尺寸经普通插值导出时如实说明。
+
+授权咨询帖使用独立的信息版式，突出“作品授权，请私信联系”。参考费用和使用范围按实际需求协商，见 [授权沟通](references/licensing-communication.md)。
 
 ## 默认交付规格
 
@@ -72,6 +82,9 @@ Dsqs1029/operate-xiaohongshu-wallpaper-account
 ```
 
 ## 图片质量校验
+
+标准整组还可运行 `python scripts/verify_grainchief_set.py path/to/series-root`，逐像素核对十二份 PNG 与批准的水印模板。模板位于 `assets/watermark/`。该检查补充尺寸脚本，视觉质量仍需查看原图和总览。
+
 
 仓库提供了确定性的尺寸与比例检查脚本：
 
@@ -124,7 +137,9 @@ python -m pip install Pillow
 
 ## 视觉方向
 
-核心方向是具有真实生活痕迹的电影感人文壁纸：
+2026-11-12 更新后，GrainChief 默认采用现代东方、哑面绘画、清楚轮廓与局部精细描绘。配色由题材决定。近期案例包括钴蓝梯田、赭红山壁、栗红底白山茶及暖白底朱砂红纸。详见 [制作规范](references/grainchief-image-production.md)。
+
+按需制作的人文摄影方向还可使用以下元素：
 
 - 蓝调、黎明、雨雪、雾、海岸天气
 - 车站、渡轮、旧巴士、便利店、道路、桥梁和窗户
@@ -150,9 +165,12 @@ python -m pip install Pillow
 ├── agents/
 │   └── openai.yaml
 ├── references/
-│   └── account-playbook.md
+│   ├── account-playbook.md
+│   ├── grainchief-image-production.md
+│   └── licensing-communication.md
 └── scripts/
     └── verify_wallpaper_assets.py
 ```
 
 详细执行规则见 [SKILL.md](./SKILL.md)，账号历史基线与跨平台诊断案例见 [account-playbook.md](./references/account-playbook.md)。
+
