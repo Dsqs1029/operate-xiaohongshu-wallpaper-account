@@ -12,6 +12,8 @@ from PIL import Image
 
 PROFILES = {
     "wallpaper-master": (9, 20, 2160, 4800),
+    "desktop-master": (16, 9, 3840, 2160),
+    "desktop-gc-6k": (16, 9, 6144, 3456),
     "xhs-cover-master": (3, 4, 2160, 2880),
     "wallpaper-distribution": (9, 20, 1080, 2400),
     "douyin-upload": (1, 2, 1080, 2160),
@@ -43,12 +45,15 @@ def main() -> int:
 
         ratio_ok = width * ratio_h == height * ratio_w
         size_ok = width >= min_width and height >= min_height
+        if args.profile == "desktop-gc-6k":
+            size_ok = (width, height) == (min_width, min_height)
         status = "PASS" if ratio_ok and size_ok else "FAIL"
         details = [f"{width}x{height}"]
         if not ratio_ok:
             details.append(f"expected exact {ratio_w}:{ratio_h}")
         if not size_ok:
-            details.append(f"minimum {min_width}x{min_height}")
+            requirement = "exact" if args.profile == "desktop-gc-6k" else "minimum"
+            details.append(f"{requirement} {min_width}x{min_height}")
         print(f"{status} {path}: {', '.join(details)}")
         failures += status == "FAIL"
 

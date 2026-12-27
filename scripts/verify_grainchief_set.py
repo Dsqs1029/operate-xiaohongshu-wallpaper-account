@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 TEMPLATE_ROOT = Path(__file__).resolve().parents[1] / "assets" / "watermark"
-ASSETS = {
+LEGACY_ASSETS = {
     "01-phone-2160x4800.png": ((2160, 4800), "vertical-2160x4800"),
     "02-phone-2160x4800.png": ((2160, 4800), "vertical-2160x4800"),
     "03-phone-2160x4800.png": ((2160, 4800), "vertical-2160x4800"),
@@ -26,7 +26,21 @@ def read_png(path: Path, size: tuple[int, int], mode: str) -> Image.Image:
 
 
 def verify_set(root: Path, template_root: Path) -> None:
-    for name, (size, template_name) in ASSETS.items():
+    clean_dir = root / "wallpaper-clean"
+    assets = LEGACY_ASSETS.copy()
+    for index in range(1, 4):
+        current = f"phone-{index:02d}-2160x4800.png"
+        legacy = f"{index:02d}-phone-2160x4800.png"
+        if (clean_dir / current).is_file():
+            assets[current] = assets.pop(legacy)
+
+    current_desktop = [f"desktop-{index:02d}-6144x3456.png" for index in (1, 2)]
+    if any((clean_dir / name).is_file() for name in current_desktop):
+        for index, name in enumerate(current_desktop, start=1):
+            del assets[f"desktop-{index:02d}-3840x2160.png"]
+            assets[name] = ((6144, 3456), "horizontal-6144x3456-v2")
+
+    for name, (size, template_name) in assets.items():
         clean = read_png(root / "wallpaper-clean" / name, size, "RGBA")
         public = read_png(root / "wallpaper-watermarked" / name, size, "RGB")
         path = template_root / f"grainchief-watermark-position-template-{template_name}.png"
@@ -37,6 +51,8 @@ def verify_set(root: Path, template_root: Path) -> None:
         if template.getchannel("A").getbbox() is None:
             raise ValueError(f"Empty watermark template: {path.name}")
         expected = Image.alpha_composite(clean, template).convert("RGB")
+        if ImageChops.difference(clean.convert("RGB"), public).getbbox() is None:
+            raise ValueError(f"Watermark is invisible: {name}")
         if ImageChops.difference(expected, public).getbbox() is not None:
             raise ValueError(f"Watermark pixels differ: {name}")
         print(f"PASS {name}: {size}, exact template composite")

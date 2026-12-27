@@ -1,6 +1,6 @@
 # GrainChief 图片制作规范
 
-更新日期 2026-11-12。适用于选题、预览、修改、补全、导出和文案交付。
+更新日期 2026-12-27。适用于选题、预览、修改、补全、导出和文案交付。
 
 ## 对话阶段
 
@@ -43,7 +43,7 @@
 | 用途 | 数量 | 精确交付尺寸 |
 | --- | --- | --- |
 | 手机壁纸 | 3 | 2160×4800，9:20 |
-| 独立桌面壁纸 | 2 | 3840×2160，16:9 |
+| 独立桌面壁纸 | 2 | 6144×3456，16:9 |
 | 独立小红书封面 | 1 | 2160×2880，3:4 |
 
 每张各存 clean 和 watermarked，共十二份 PNG。封面是独立发布素材，另于五张下载壁纸。壁纸封面母版保持无字无标识，叠加批准的封面水印模板。授权告知等信息帖可使用另行设计的文字封面。
@@ -67,10 +67,10 @@
 
 文件名包含用途与像素。封面使用 `xhs-cover-2160x2880.png`。记录每张完整提示词、参考用途、源图尺寸、导出方式和检查结果。附五张公开壁纸的总览与封面 clean / watermarked 对照，总览可另展示封面。
 
-水印固定为 GrainChief WallPaper，使用仓库内 `assets/watermark/` 的三个完整透明 RGBA 位置模板。
+水印固定为 GrainChief WallPaper，使用仓库内 `assets/watermark/` 的完整透明 RGBA 位置模板。
 
 - 手机匹配 vertical-2160x4800。
-- 横版匹配 horizontal-3840x2160-v2。
+- 新横版匹配 horizontal-6144x3456-v2，历史 3840×2160 成品使用 horizontal-3840x2160-v2。
 - 封面匹配 cover-2160x2880。
 - 先保存干净母版，再整张 alpha 合成。保持模板的文字、位置、透明度和阴影。
 - 其他同宽高比尺寸可整张缩放模板。选择模板时核对比例。
@@ -88,7 +88,7 @@
 仓库提供 [verify_grainchief_set.py](../scripts/verify_grainchief_set.py) 验证十二份 PNG 的尺寸、匹配模板与逐像素合成。
 
 ```bash
-python scripts/verify_grainchief_set.py path/to/series-root
+python scripts/verify_grainchief_set.py <series-root>
 ```
 
 脚本使用仓库内模板，也可用 `--template-root` 指定另一个已经批准的模板目录。视觉检查仍需查看最终图像。

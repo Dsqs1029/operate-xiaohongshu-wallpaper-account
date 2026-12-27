@@ -90,7 +90,7 @@ Use platform-specific deliverables:
 - Clean wallpaper fallback export: 1080x2400 (9:20).
 - Douyin upload copy: exact 1:2, preferably 2160x4320 when accepted, otherwise 1080x2160.
 
-For clean wallpapers, keep the narrative anchor in the middle safe zone, leave quiet space for lock-screen time and camera cutouts, and protect the bottom from system-control overlap. Preview every file as a lock screen and a home screen before upload.
+For clean wallpapers, place the narrative anchor where it supports the overall composition. Preserve connected negative space for lock-screen time and camera cutouts, and protect essential details from system-control overlap. Preview every file as a lock screen and a home screen before upload.
 
 No single aspect ratio fits every device without any crop. Describe 1080x2400 as the account default, not a universal guarantee.
 

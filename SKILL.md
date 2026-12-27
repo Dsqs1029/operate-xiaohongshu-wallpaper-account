@@ -11,6 +11,8 @@ Read [references/account-playbook.md](references/account-playbook.md) before cho
 
 For GrainChief preview creation, revision, completion, watermarking and copy, read [grainchief-image-production.md](references/grainchief-image-production.md). For licensing announcements or fee cards, read [licensing-communication.md](references/licensing-communication.md).
 
+For software-independent handoff and current project defaults, read [HANDOFF.md](HANDOFF.md).
+
 ## Non-negotiable requirements
 
 - Target people actively looking for phone and lock-screen wallpapers.
@@ -19,7 +21,7 @@ For GrainChief preview creation, revision, completion, watermarking and copy, re
 - Default clean wallpaper masters to at least 2160x4800 (9:20) for modern tall phones. Keep a separate 1080x2400 distribution copy only when a platform or workflow needs it. Use a device-specific native resolution when the user supplies it; do not promise universal edge-to-edge fit across every phone.
 - Create the GrainChief wallpaper cover independently at 2160x2880 (3:4), without generated text, logo or watermark. Public wallpaper and cover exports use the approved matching full-canvas RGBA watermark template after generation. Text-led licensing announcements have their own editorial cover. Export 1080x1440 only when needed.
 - Package Douyin separately. Preserve the 9:20 clean master, then export an exact 1:2 upload copy at 2160x4320 when the current uploader accepts it, otherwise 1080x2160. Never crop the only master to satisfy Douyin.
-- Keep the wallpaper's essential subject in the middle safe zone. Leave quiet space at the top for lock-screen time, camera cutouts, or a dynamic island, and keep essential detail away from the bottom system-control area.
+- Keep essential details clear of lock-screen controls. Establish the negative space and place the main form according to the composition, with room for off-center subjects. Leave quiet space at the top for lock-screen time, camera cutouts, or a dynamic island, and keep essential detail away from the bottom system-control area.
 - Before upload, inspect three states: Xiaohongshu 3:4 thumbnail, lock-screen crop, and home-screen crop. Reject any set where a face, person, vehicle, horizon, or narrative anchor is awkwardly cut.
 - Default GrainChief to contemporary Eastern stylized painting. Use one legible main shape, a purposeful edge or line, and selective fine detail. For explicitly requested photography, use specific time, weather and human traces. Avoid oily AI rendering, plastic gloss, excessive HDR and decorative clutter.
 - Choose a main color, structural color and limited accent from the subject. Approved examples include cobalt terraces with ochre berms, rust-red rock with indigo water, ivory camellia on chestnut red, and vermilion paper on warm ivory.
@@ -104,13 +106,14 @@ Use this resolution pipeline:
 For every batch, verify dimensions mechanically before upload. The default acceptance check is:
 
 - clean master: at least 2160x4800 and exactly 9:20
+- new GrainChief desktop master: exactly 6144x3456, 16:9
 - Xiaohongshu cover master: at least 2160x2880 and exactly 3:4
 - Xiaohongshu fallback cover: exactly 1080x1440
 - clean distribution copy: at least 1080x2400 and exactly 9:20
 - Douyin upload copy: at least 1080x2160 and exactly 1:2
 - no clean wallpaper is silently resized back to 1080x1920
 
-Run `python scripts/verify_wallpaper_assets.py --profile <profile> <files...>` before upload. Use `wallpaper-master`, `xhs-cover-master`, `wallpaper-distribution`, or `douyin-upload`.
+Run `python scripts/verify_wallpaper_assets.py --profile <profile> <files...>` before upload. Use `wallpaper-master`, `desktop-gc-6k`, `xhs-cover-master`, `wallpaper-distribution`, or `douyin-upload`.
 
 ### 5. Build search-aware copy
 
